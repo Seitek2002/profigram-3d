@@ -1,0 +1,1 @@
+import{G as e}from"./chunk-2HC7KIFD.js";import{m as n}from"./chunk-O7AAARBB.js";n();var r="/support";function i(t){return t!=null?{"X-Organization-Id":String(t)}:{}}var u=(t,o)=>e(`${r}/tickets/`,{method:"POST",body:t,headers:i(o)});var p=t=>e(`${r}/summary/`,{signal:t});export{u as a,p as b};

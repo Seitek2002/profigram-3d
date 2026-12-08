@@ -1,0 +1,1 @@
+import{la as t}from"./chunk-2HC7KIFD.js";import{m as a}from"./chunk-O7AAARBB.js";a();function f(r){let{canAccess:e,loading:n}=t();return n?!1:(Array.isArray(r)?r:[r]).some(s=>e(s))}function i(){let{canAccess:r,loading:e}=t();return{loading:e,can:n=>e?!1:(Array.isArray(n)?n:[n]).some(s=>r(s))}}export{f as a,i as b};

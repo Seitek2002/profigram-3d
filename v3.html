@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091b22" />
+    <meta
+      name="description"
+      content="Profigram для медицинского центра. Интерактивная презентация от первого обращения пациента до отчёта руководителя."
+    />
+    <title>Profigram CRM для медицинского центра</title>
+    <link rel="icon" href="./assets/profigram-mark.svg" />
+    <link rel="stylesheet" href="./clinic-deck.css" />
+    <script src="./clinic-deck.js" defer></script>
+  </head>
+  <body>
+    <aside id="clinic-world" aria-label="Интерактивный 3D-план клиники">
+      <nav class="plan-pins" aria-label="Выбрать отдел на плане"></nav>
+      <a class="plan-demo" href="#discussion" aria-label="Записаться на демо с билборда" hidden></a>
+      <button class="plan-motion" type="button" aria-label="Приостановить анимацию посетителей" hidden></button>
+      <nav class="plan-floors" aria-label="Этажи клиники">
+        <a class="plan-home" href="#opening">Оба этажа</a>
+        <a href="#reception">1 этаж</a>
+        <a href="#doctor">2 этаж</a>
+      </nav>
+    </aside>
+    <div id="walk-label" hidden>
+      <span id="walk-direction">На плане</span><strong id="walk-destination"></strong><i aria-hidden="true"></i>
+      <button id="skip-flight" type="button" hidden>Пропустить переход</button>
+    </div>
+    <a class="skip" href="#reception">Перейти к функциям</a>
+    <header class="mast">
+      <a href="#opening" class="brand"
+        ><img src="./assets/profigram-mark.svg" alt="" width="30" height="30" />Profigram
+        <small>CRM</small></a
+      >
+      <nav aria-label="Навигация">
+        <button id="contents" aria-haspopup="dialog" aria-controls="chapters">
+          Разделы <span aria-hidden="true">☰</span></button
+        ><a class="nav-cta" href="#discussion">Записаться на демо</a>
+      </nav>
+    </header>
+    <main>
+      <section class="scene hero" id="opening" data-name="Обзор" aria-labelledby="hero-title">
+        <img class="backdrop" fetchpriority="high" src="./assets/clinic-atlas/opening.webp" alt="" />
+        <div class="shell">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>CRM для медицинского центра</p>
+            <h1 id="hero-title">Клиника растёт.<br /><em>Вы задаёте курс.</em></h1>
+            <p class="lead">
+              Развивайте клинику без ежедневной операционной рутины. В Profigram видно, где есть
+              свободное время у врачей, сколько денег поступило в кассу и какие запасы нужно пополнить.
+            </p>
+            <a class="start" href="#reception">Пройти путь пациента</a>
+            <ul class="hero-scenarios" aria-label="Демо для руководителя">
+              <li><a href="#reports">Показатели смены</a></li>
+              <li><a href="#stock">Остатки и пополнение</a></li>
+              <li><a href="#team">Смены и начисления</a></li>
+            </ul>
+            <p class="walk-hint">Выберите кабинет на плане или листайте дальше</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="scene chapter"
+        id="reception"
+        data-name="Регистратура"
+        aria-labelledby="title-reception"
+      >
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/reception.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Регистратура и пациенты</p>
+            <h2 id="title-reception">Свободное окно становится приёмом</h2>
+            <p class="lead">
+              В 10:40 у стоматолога освободилось полчаса. Алине подходит это время.
+              Запишите её из листа ожидания и откройте приём у стоматолога.
+            </p>
+            <p class="insight">
+              Регистратор сразу видит, кому из листа ожидания подходит окно. Подтверждённая запись
+              появится в расписании врача.
+            </p>
+            <a class="textlink" href="./shift.html#reception/patient"
+              >Изучить карту пациента <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Регистратура и пациенты">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Расписание врача</span><small>Сегодня</small></div>
+            <div class="slots">
+              <div><time>09:00</time><span>Консультация</span><i>Записан</i></div>
+              <div><time>09:40</time><span>Осмотр</span><i>Записан</i></div>
+              <div class="focus-slot">
+                <time>10:40</time><b id="patient-slot">Свободное окно</b><i id="slot-state">30 мин</i>
+              </div>
+            </div>
+            <div class="actionline">
+              <div><small id="booking-source">Лист ожидания</small><strong>Алина Демо</strong></div>
+              <button data-act="book">Записать на 10:40</button>
+            </div>
+            <details class="patient-note">
+              <summary>Карта Алины</summary>
+              <dl class="lines">
+                <div>
+                  <dt>Удобное время</dt>
+                  <dd>09:00–12:00</dd>
+                </div>
+                <div>
+                  <dt>Ближайший визит</dt>
+                  <dd id="visit-in-card">В листе ожидания</dd>
+                </div>
+              </dl>
+            </details>
+            <a class="visit-next" id="to-doctor" href="#doctor" hidden>Открыть приём у стоматолога</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene chapter" id="doctor" data-name="Врач" aria-labelledby="title-doctor">
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/doctor.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Приём и стоматология</p>
+            <h2 id="title-doctor">Вся история пациента на приёме</h2>
+            <p class="lead">
+              Стоматолог открывает запись Алины на 10:40. В плане лечения отмечено
+              восстановление зуба 16. Выберите его на схеме и завершите этап.
+            </p>
+            <p class="insight">
+              Когда врач отметит выполненную работу, в кассе появится счёт на 1 500 сом.
+            </p>
+            <a class="textlink" href="./shift.html#doctor/odontogram"
+              >Открыть полную зубную формулу <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Приём и стоматология">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Карта стоматолога</span><small>Алина Демо</small></div>
+            <p class="visit-line" id="doctor-visit">Алина в листе ожидания</p>
+            <div class="toothset" role="group" aria-label="Выбор зуба">
+              <button type="button" data-tooth="18" aria-label="Зуб 18" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>18</span></button
+              ><button type="button" data-tooth="17" aria-label="Зуб 17" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>17</span></button
+              ><button type="button" data-tooth="16" aria-label="Зуб 16" aria-pressed="true">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>16</span></button
+              ><button type="button" data-tooth="15" aria-label="Зуб 15" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>15</span></button
+              ><button type="button" data-tooth="14" aria-label="Зуб 14" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>14</span></button
+              ><button type="button" data-tooth="13" aria-label="Зуб 13" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>13</span></button
+              ><button type="button" data-tooth="12" aria-label="Зуб 12" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>12</span></button
+              ><button type="button" data-tooth="11" aria-label="Зуб 11" aria-pressed="false">
+                <canvas width="72" height="72" aria-hidden="true"></canvas><span>11</span>
+              </button>
+            </div>
+            <div class="actionline">
+              <div>
+                <small id="tooth-label">Зуб 16 · в плане</small
+                ><strong id="tooth-plan">Восстановление пломбой</strong>
+              </div>
+              <button data-act="treat">Завершить этап</button>
+            </div>
+            <a class="visit-next" id="to-finance" href="#finance" hidden>Посмотреть счёт в кассе</a>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="scene chapter"
+        id="procedures"
+        data-name="Процедуры"
+        aria-labelledby="title-procedures"
+      >
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/procedures.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Процедурный кабинет</p>
+            <h2 id="title-procedures">Назначение доходит до исполнителя</h2>
+            <p class="lead">
+              Ассистент видит очередь на сегодня, услугу и имя пациента. После выполнения оставляет
+              отметку в журнале процедур.
+            </p>
+            <p class="insight">
+              У каждой записи есть время и исполнитель. Смену можно передать коллеге вместе с историей
+              выполненных назначений.
+            </p>
+            <a class="textlink" href="./shift.html#procedure/queue"
+              >Посмотреть журнал процедур <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Процедурный кабинет">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Журнал процедур</span><small>Кабинет 2</small></div>
+            <div class="caseid">
+              <time>11:15</time>
+              <div><strong>Алина Демо</strong><small>Подготовка к процедуре</small></div>
+            </div>
+            <dl class="lines">
+              <div>
+                <dt>Исполнитель</dt>
+                <dd>Алина Смена</dd>
+              </div>
+              <div>
+                <dt>Статус</dt>
+                <dd id="procedure-state">В очереди</dd>
+              </div>
+            </dl>
+            <button class="wide-action" data-act="perform">Отметить выполнение</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene chapter" id="stock" data-name="Склад" aria-labelledby="title-stock">
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/stock.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Склад и снабжение</p>
+            <h2 id="title-stock">Расходники там, где их ждут</h2>
+            <p class="lead">
+              В процедурной две упаковки перчаток при минимуме восемь. Кладовщик видит запас на основном
+              складе и может пополнить кабинет.
+            </p>
+            <p class="insight">
+              Передайте семь упаковок. В кабинете будет девять при минимуме восемь. Остаток на складе
+              уменьшится, а в истории сохранится причина перемещения.
+            </p>
+            <a class="textlink" href="./shift.html#stock/movements"
+              >Разобрать движения материалов <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Склад и снабжение">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Перчатки нитриловые</span><small>Остатки</small></div>
+            <div class="numbers">
+              <div>
+                <small>Основной склад</small><strong id="main-stock">39</strong><span>упаковок</span>
+              </div>
+              <b aria-hidden="true">→</b>
+              <div>
+                <small>Процедурная</small><strong id="room-stock">2</strong><span>упаковки</span>
+              </div>
+            </div>
+            <div class="actionline">
+              <div><small>Минимум в кабинете</small><strong>8 упаковок</strong></div>
+              <button data-act="transfer">Передать 7 уп.</button>
+            </div>
+            <p id="stock-log" class="stock-log" hidden>
+              Передача со склада в процедурную · 7 уп. Основание — пополнение до минимума.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene chapter" id="finance" data-name="Финансы" aria-labelledby="title-finance">
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/finance.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Касса и финансы</p>
+            <h2 id="title-finance">Каждая оплата видна в итоге дня</h2>
+            <p class="lead">
+              После приёма кассир видит услугу, которую отметил стоматолог. Примите оплату
+              картой и откройте отчёт руководителя за эту смену.
+            </p>
+            <p class="insight">
+              Касса показывает, сколько денег поступило и каким способом. Отчёт о прибыли помогает
+              оценить результат с учётом затрат на материалы, оплату труда и аренду.
+            </p>
+            <a class="textlink" href="./shift.html#cash/pnl"
+              >Разобрать прибыль и расходы <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Касса и финансы">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Поступления за смену</span><small>Касса</small></div>
+            <div class="bignum"><b data-income>2 900</b> <small>сом</small></div>
+            <div class="splitbar"><i id="cash-share"></i></div>
+            <dl class="lines">
+              <div>
+                <dt>Наличные</dt>
+                <dd>1 700 сом</dd>
+              </div>
+              <div>
+                <dt>Банковская карта</dt>
+                <dd id="bank-sum">1 200 сом</dd>
+              </div>
+            </dl>
+            <div class="visit-invoice"><small>Счёт Алины</small><strong id="invoice-service">Ожидает приёма</strong>
+              <span id="invoice-status">Услуга ещё не выполнена</span></div>
+            <button class="wide-action" data-act="pay">Открыть готовый учебный счёт</button>
+            <a class="visit-next" id="to-reports" href="#reports" hidden>Проверить поступление в отчёте</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene chapter" id="team" data-name="Команда" aria-labelledby="title-team">
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/team.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Команда и HR</p>
+            <h2 id="title-team">От графика смен до начисления</h2>
+            <p class="lead">
+              Руководитель сверяет запланированные смены с табелем. В почасовом расчёте видно, сколько
+              часов отработал сотрудник и как получилась выплата.
+            </p>
+            <p class="insight">
+              Выберите сотрудника и проверьте, как фактическое время и ставка превращаются в сумму к начислению.
+            </p>
+            <a class="textlink" href="./shift.html#office/schedule"
+              >Открыть график команды <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Команда и HR">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Начисления</span><small>Две смены</small></div>
+            <label class="select-label" for="worker"
+              >Сотрудник<select id="worker">
+                <option value="nurse">Алина Смена · ассистент</option>
+                <option value="doctor">Айым Демо · врач</option>
+                <option value="desk">Тимур Смена · регистратор</option>
+              </select></label
+            >
+            <dl class="lines">
+              <div>
+                <dt>Фактическое время</dt>
+                <dd id="hours">15 ч</dd>
+              </div>
+              <div>
+                <dt>Часовая ставка</dt>
+                <dd id="rate">160 сом</dd>
+              </div>
+            </dl>
+            <div class="payroll"><span>Начислено</span><strong id="salary">2 400 сом</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene chapter" id="reports" data-name="Отчёты" aria-labelledby="title-reports">
+        <img
+          class="backdrop"
+          src="./assets/clinic-atlas/reports.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="shell spread">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Кабинет руководителя</p>
+            <h2 id="title-reports">Что стоит за цифрами смены</h2>
+            <p class="lead">
+              В одном обзоре видно, на каком этапе визит, сколько поступило за смену и хватает ли
+              расходников в кабинете. Из каждой строки можно перейти к нужному действию.
+            </p>
+            <p class="insight">
+              Сравните записи за час, если сотрудники отработали смены разной длины. Так проще понять,
+              где пересмотреть график или помочь регистратуре.
+            </p>
+            <a class="textlink" href="./shift.html#office/registrars"
+              >Изучить отчёты клиники <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="widget" aria-label="Учебный пример. Кабинет руководителя">
+            <div class="widget-band">
+              <span>Profigram <b>/ CRM</b></span
+              ><small>Учебный пример</small>
+            </div>
+            <div class="whead"><span>Нагрузка регистратуры</span><small>За смену</small></div>
+            <div class="switch" role="group" aria-label="Показатель">
+              <button data-metric="total" aria-pressed="true">Записи</button
+              ><button data-metric="hour" aria-pressed="false">За час</button>
+            </div>
+            <div class="bars">
+              <div>
+                <span>Тимур</span><i><b id="bar-a"></b></i><strong id="val-a">8</strong>
+              </div>
+              <div>
+                <span>Мээрим</span><i><b id="bar-b"></b></i><strong id="val-b">6</strong>
+              </div>
+            </div>
+            <div class="payroll">
+              <span>Поступления</span><strong><b data-income>2 900</b> сом</strong>
+            </div>
+            <ul class="owner-signals" aria-label="Состояние визита и запасов">
+              <li>
+                <a class="owner-signal" id="report-visit-link" href="#reception">
+                  <div><small>Визит Алины</small><strong id="report-visit">В листе ожидания</strong></div>
+                  <span id="report-visit-action">Записать</span>
+                </a>
+              </li>
+              <li>
+                <a class="owner-signal" id="report-stock-link" href="#stock" data-attention="true">
+                  <div><small>Перчатки в процедурной</small><strong id="report-stock">2 уп. при минимуме 8</strong></div>
+                  <span id="report-stock-action">Пополнить</span>
+                </a>
+              </li>
+            </ul>
+            <button class="repeat-visit" data-act="replay" hidden>Пройти визит заново</button>
+          </article>
+        </div>
+      </section>
+      <section class="scene finale" id="discussion" data-name="Демонстрация" aria-labelledby="last-title">
+        <img class="backdrop" src="./assets/clinic-atlas/discussion.webp" alt="Клиника Profigram и билборд с приглашением на демо" loading="lazy" />
+        <div class="shell">
+          <div class="narrative">
+            <p class="kicker"><span class="marker"></span>Демонстрация Profigram</p>
+            <h2 id="last-title">Увидьте Profigram <em>в работе</em></h2>
+            <p class="lead">
+              На демо пройдём путь пациента от записи до оплаты. Покажем, что увидят ваша команда
+              и руководитель клиники.
+            </p>
+            <div class="closing">
+              <a
+                class="start demo-book"
+                href="mailto:office@adamtech.dev?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%BD%D0%B0%20%D0%B4%D0%B5%D0%BC%D0%BE%20Profigram%20CRM&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B4%D0%B5%D0%BC%D0%BE%20Profigram%20CRM.%0D%0A%0D%0A%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%3A%20%0D%0A%D0%A3%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%0D%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8%3A%20"
+                >Записаться на демо</a
+              ><a href="tel:+996506247365">+996 506 24 73 65</a>
+            </div>
+            <p class="demo-note">Откроется письмо с запросом на демо. Ответим и согласуем время.</p>
+            <a class="textlink" href="./shift.html#catalog">Все 22 учебных сценария</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="transport">
+      <div class="position">
+        <b id="ordinal">01</b><span>/ 09</span><i></i><strong id="active-name">Обзор</strong>
+      </div>
+      <div class="ticks" aria-label="Главы презентации">
+        <a href="#opening" aria-label="Обзор"></a><a href="#reception" aria-label="Регистратура"></a
+        ><a href="#doctor" aria-label="Врач"></a><a href="#procedures" aria-label="Процедуры"></a
+        ><a href="#stock" aria-label="Склад"></a><a href="#finance" aria-label="Финансы"></a
+        ><a href="#team" aria-label="Команда"></a><a href="#reports" aria-label="Отчёты"></a
+        ><a href="#discussion" aria-label="Демонстрация"></a>
+      </div>
+      <div class="arrows">
+        <button id="prev" aria-label="Предыдущая глава" disabled>←</button
+        ><button id="next" aria-label="Следующая глава">→</button>
+      </div>
+    </footer>
+    <dialog id="chapters">
+      <div class="menutop">
+        <h2>Разделы презентации</h2>
+        <button id="dismiss" aria-label="Закрыть содержание">×</button>
+      </div>
+      <nav aria-label="Содержание">
+        <a href="#opening"><small>01</small>Обзор<span aria-hidden="true">↗</span></a
+        ><a href="#reception"><small>02</small>Регистратура<span aria-hidden="true">↗</span></a
+        ><a href="#doctor"><small>03</small>Врач<span aria-hidden="true">↗</span></a
+        ><a href="#procedures"><small>04</small>Процедуры<span aria-hidden="true">↗</span></a
+        ><a href="#stock"><small>05</small>Склад<span aria-hidden="true">↗</span></a
+        ><a href="#finance"><small>06</small>Финансы<span aria-hidden="true">↗</span></a
+        ><a href="#team"><small>07</small>Команда<span aria-hidden="true">↗</span></a
+        ><a href="#reports"><small>08</small>Отчёты<span aria-hidden="true">↗</span></a
+        ><a href="#discussion"><small>09</small>Демонстрация<span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="back-shift" href="./shift.html">Перейти к «Интерактивной смене» →</a>
+    </dialog>
+    <dialog id="monitor-view" aria-labelledby="monitor-name">
+      <div class="menutop"><h2 id="monitor-name">Экран рабочего места</h2>
+        <button id="monitor-close" aria-label="Вернуться к плану">×</button></div>
+      <div id="monitor-body"></div>
+    </dialog>
+    <p id="status" class="sr" role="status"></p>
+  </body>
+</html>

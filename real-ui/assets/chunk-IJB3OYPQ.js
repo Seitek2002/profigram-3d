@@ -1,0 +1,1 @@
+import{a}from"./chunk-DPIDJKZF.js";import{a as i}from"./chunk-X3DG4SBE.js";import{e as c,m as r}from"./chunk-O7AAARBB.js";r();var p=c(i(),1);function u(){let{organizationId:e,branchId:o,orgReady:t}=a();return p.default.useMemo(()=>({organizationId:e,branchId:o,orgReady:t}),[e,o,t])}export{u as a};

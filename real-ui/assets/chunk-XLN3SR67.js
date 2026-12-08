@@ -1,0 +1,1 @@
+import{a as T}from"./chunk-X3DG4SBE.js";import{e as s,m as u}from"./chunk-O7AAARBB.js";u();var t=s(T(),1);function i(e,o=350){let[c,n]=t.default.useState(e);return t.default.useEffect(()=>{let r=setTimeout(()=>n(e),o);return()=>clearTimeout(r)},[e,o]),c}export{i as a};

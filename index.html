@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e9e8e4" />
+    <meta
+      name="description"
+      content="Profigram для медицинского центра: регистратура, врачи, склад, касса и отчёты руководителя в одной системе. Интерактивная презентация на 3D-макете клиники."
+    />
+    <meta property="og:title" content="Profigram CRM для медицинского центра" />
+    <meta property="og:description" content="Вся клиника как на ладони: путь пациента от записи до оплаты и отчёт руководителя." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Profigram CRM для медицинского центра</title>
+    <link rel="icon" href="./assets/profigram-mark.svg" />
+    <link rel="preload" href="./assets/fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./presentation.css?v=5" />
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+      /* Тема — до первой отрисовки, чтобы страница не мигнула светлой. Выбор общий с «Интерактивной сменой». */
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem('profigram-theme');
+        } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#121715');
+      })();
+      /* Старые адреса «Интерактивной смены» ведут на отдельную страницу. */
+      (function () {
+        var h = location.hash.slice(1);
+        if (/^(?:desk|catalog|contact)$/.test(h) || h.indexOf('/') > -1) location.replace('./shift.html' + location.hash);
+      })();
+    </script>
+    <script src="./presentation.js?v=13" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" /><path d="M3.5 10h17M8.5 3v4M15.5 3v4" /></symbol>
+        <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.6 3.6c-2.3 0-3.9 1.9-3.6 4.5.3 2.5 1.3 3.9 1.7 6.3.4 2.5.8 6.1 2.4 6.1 1.7 0 1.6-4.4 3.9-4.4s2.2 4.4 3.9 4.4c1.6 0 2-3.6 2.4-6.1.4-2.4 1.4-3.8 1.7-6.3.3-2.6-1.3-4.5-3.6-4.5-1.7 0-2.6 1-4.4 1s-2.7-1-4.4-1Z" /></symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12.5h3.8l2.2-5.5 4.2 10.5 2.3-5h5.5" /></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13.5" rx="3" /><path d="M3 10h18M7 15h4" /></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.4v9.2L12 21l-8-4.4V7.4L12 3Z" /><path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v8.8" /></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19.2c.7-3 2.8-4.8 5.5-4.8s4.8 1.8 5.5 4.8" /><circle cx="17.2" cy="9.6" r="2.4" /><path d="M16.4 14.6c2.2.2 3.7 1.6 4.3 3.9" /></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20h17M6.5 20v-6M11 20V9M15.5 20v-4.5M20 20V5" /></symbol>
+        <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5" /></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" /></symbol>
+        <symbol id="i-chevron-l" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></symbol>
+        <symbol id="i-chevron-r" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.3 4.3L19 7.2" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 4h3.6l1.9 4.8-2.4 1.5a10.6 10.6 0 0 0 5.4 5.4l1.5-2.4 4.8 1.9v3.6a2 2 0 0 1-2.1 2A16.2 16.2 0 0 1 3.2 6.1 2 2 0 0 1 5.2 4Z" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m3.8 7.3 8.2 5.8 8.2-5.8" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6L18 12 8.5 6.2Z" /></symbol>
+        <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></symbol>
+        <symbol id="i-mark" viewBox="0 0 604 612"><path d="M477 306C477 402.65 398.65 481 302 481C205.35 481 127 402.65 127 306C127 209.35 205.35 131 302 131C398.65 131 477 209.35 477 306Z" /><path d="M358.426 13.8865C363.602 3.8652 376.611 -1.19297 387.462 0.239072C393.632 0.801516 399.63 2.76586 405.575 4.35626C418.785 7.88921 431.145 13.0175 443.453 18.9178C447.351 20.7865 451.273 23.0639 455.171 25.074V25.075L455.75 25.3065C461.838 27.8231 471.047 34.1233 476.592 37.7293C512.587 61.0329 542.651 92.3817 564.403 129.294C583.017 160.761 595.129 196.004 599.969 232.216C602.295 249.618 604.919 270.442 603.684 288C601.988 278.896 600.237 270.102 597.363 261.285C596.603 258.699 596.146 255.884 595.222 253.356C591.349 242.78 587.085 232.227 581.966 222.185C579.982 218.295 578.286 214.05 576.239 210.242C559.37 179.294 537.676 151.22 511.971 127.074C493.458 109.432 475.814 96.3959 454.324 82.6619C454.857 82.1228 454.872 82.1922 455.641 82.0574V82.0565C455.16 82.1407 454.974 82.1453 454.773 82.2684C454.651 82.3422 454.524 82.4587 454.324 82.6609C445.008 77.8174 435.843 72.176 426.256 67.7733C414.045 62.1655 400.778 57.2729 387.914 53.2957C376.91 49.8941 361.948 47.8214 357.517 35.1932C355.294 28.8564 355.446 20.0138 358.426 13.8865ZM456.556 82.4305V82.4295V82.4305ZM463.872 68.4959C463.867 68.5235 463.856 68.5634 463.84 68.6141V68.615C463.856 68.5642 463.867 68.5246 463.872 68.4969V68.4959ZM464.101 65.8406V65.8397V65.8406ZM463.928 61.5408C463.947 61.7213 463.965 61.9016 463.981 62.0818C463.949 61.7216 463.91 61.361 463.867 60.9998L463.928 61.5408ZM459.315 41.3221L459.315 41.3231L459.315 41.3221Z" /><path d="M13.8865 245.574C3.8652 240.398 -1.19297 227.389 0.239071 216.538C0.801515 210.368 2.76585 204.37 4.35626 198.425C7.88921 185.215 13.0175 172.855 18.9178 160.547C20.7865 156.649 23.0639 152.727 25.074 148.829L25.075 148.829L25.3065 148.25C27.8231 142.162 34.1233 132.953 37.7293 127.408C61.0329 91.4131 92.3817 61.3486 129.294 39.5966C160.761 20.9829 196.004 8.87104 232.216 4.03119C249.618 1.70485 270.442 -0.918792 288 0.316344C278.896 2.01216 270.102 3.76327 261.285 6.63666C258.699 7.39668 255.884 7.85416 253.356 8.77826C242.78 12.6507 232.227 16.9151 222.185 22.0341C218.295 24.0179 214.05 25.7136 210.242 27.7607C179.294 44.6296 151.22 66.3243 127.074 92.0292C109.432 110.542 96.3959 128.186 82.6619 149.676C82.1228 149.143 82.1922 149.128 82.0574 148.359L82.0565 148.359C82.1407 148.84 82.1453 149.026 82.2684 149.227C82.3422 149.349 82.4587 149.476 82.6609 149.676C77.8174 158.992 72.176 168.157 67.7732 177.744C62.1655 189.955 57.2729 203.222 53.2957 216.086C49.8941 227.09 47.8214 242.052 35.1932 246.483C28.8564 248.706 20.0138 248.554 13.8865 245.574ZM82.4305 147.444L82.4295 147.444L82.4305 147.444ZM68.4959 140.128C68.5235 140.133 68.5634 140.144 68.6141 140.16L68.615 140.16C68.5642 140.144 68.5246 140.133 68.4969 140.128L68.4959 140.128ZM65.8406 139.899L65.8397 139.899L65.8406 139.899ZM61.5408 140.072C61.7213 140.053 61.9016 140.035 62.0818 140.019C61.7216 140.051 61.361 140.09 60.9998 140.133L61.5408 140.072ZM41.3221 144.685L41.3231 144.685L41.3221 144.685Z" /><path d="M590.113 359.426C600.135 364.602 605.193 377.611 603.761 388.462C603.198 394.632 601.234 400.63 599.644 406.575C596.111 419.785 590.982 432.145 585.082 444.453C583.213 448.351 580.936 452.273 578.926 456.171L578.925 456.171L578.694 456.75C576.177 462.838 569.877 472.047 566.271 477.592C542.967 513.587 511.618 543.651 474.706 565.403C443.239 584.017 407.996 596.129 371.784 600.969C354.382 603.295 333.558 605.919 316 604.684C325.104 602.988 333.898 601.237 342.715 598.363C345.301 597.603 348.116 597.146 350.644 596.222C361.22 592.349 371.773 588.085 381.815 582.966C385.705 580.982 389.95 579.286 393.758 577.239C424.706 560.37 452.78 538.676 476.926 512.971C494.568 494.458 507.604 476.814 521.338 455.324C521.877 455.857 521.808 455.872 521.943 456.641L521.944 456.641C521.859 456.16 521.855 455.974 521.732 455.773C521.658 455.651 521.541 455.524 521.339 455.324C526.183 446.008 531.824 436.843 536.227 427.256C541.835 415.045 546.727 401.778 550.704 388.914C554.106 377.91 556.179 362.948 568.807 358.517C575.144 356.294 583.986 356.446 590.113 359.426ZM521.57 457.556L521.57 457.556L521.57 457.556ZM535.504 464.872C535.476 464.867 535.437 464.856 535.386 464.84L535.385 464.84C535.436 464.856 535.475 464.867 535.503 464.872L535.504 464.872ZM538.159 465.101L538.16 465.101L538.159 465.101ZM542.459 464.928C542.279 464.947 542.098 464.965 541.918 464.981C542.278 464.949 542.639 464.91 543 464.867L542.459 464.928ZM562.678 460.315L562.677 460.315L562.678 460.315Z" /><path d="M245.688 597.775C240.512 607.796 227.504 612.855 216.652 611.423C210.482 610.86 204.485 608.896 198.54 607.305C185.33 603.772 172.97 598.644 160.662 592.744C156.764 590.875 152.842 588.598 148.943 586.588C148.416 584.066 145.904 584.522 145.757 577.894C145.506 566.507 138.637 554.438 140.243 543.166C140.245 543.156 140.25 543.145 140.253 543.131C140.184 543.313 140.139 543.44 140.128 543.504C138.521 554.776 145.391 566.845 145.641 578.232C145.788 584.859 148.302 584.404 148.829 586.925C142.76 584.587 133.132 577.994 127.408 574.271C91.413 550.968 61.3485 519.618 39.5966 482.706C20.9829 451.239 8.87002 415.996 4.03015 379.785C1.70381 362.383 -0.918863 341.558 0.316292 324C2.01211 333.104 3.76322 341.897 6.6366 350.714C7.39668 353.301 7.85401 356.116 8.7782 358.644C12.6506 369.22 16.915 379.773 22.0341 389.815C24.0177 393.706 25.7136 397.95 27.7606 401.757C44.6295 432.706 66.3242 460.779 92.0292 484.925C110.501 502.529 128.108 515.546 149.533 529.247C149.606 529.183 149.689 529.102 149.79 529C159.107 533.843 168.272 539.486 177.859 543.888C190.07 549.496 203.337 554.389 216.201 558.366C227.205 561.767 242.168 563.84 246.598 576.468C248.821 582.805 248.668 591.648 245.688 597.775Z" /></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#reception">Перейти к пути пациента</a>
+
+    <div class="stage" aria-hidden="true">
+      <canvas id="scene"></canvas>
+    </div>
+    <div class="tags" aria-hidden="true"></div>
+
+    <div class="loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <svg class="loader-mark" aria-hidden="true"><use href="#i-mark" /></svg>
+        <p class="loader-title">Собираем макет клиники</p>
+        <div class="loader-bar" aria-hidden="true"><i></i></div>
+        <p class="loader-row"><span class="loader-step">Строим этажи и расставляем мебель</span><span class="loader-pct" aria-hidden="true">0%</span></p>
+      </div>
+    </div>
+
+    <header class="top">
+      <a class="brand" href="#opening" aria-label="Profigram, к началу презентации">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-mark" /></svg><span class="brand-name">Profigram</span>
+      </a>
+      <nav class="segments" aria-label="Разделы">
+        <a href="#opening" data-group="overview">Обзор</a>
+        <a href="#reception" data-group="patient">Путь пациента</a>
+        <a href="#stock" data-group="manage">Управление</a>
+      </nav>
+      <div class="top-actions">
+        <a class="quiet-link" href="./shift.html">Все сценарии</a>
+        <a class="btn btn-dark btn-small" href="#discussion">Записаться на демо</a>
+        <button class="round theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Тёмная тема">
+          <svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-mask-top"><rect width="24" height="24" fill="#fff" stroke="none" /><circle class="theme-cut" cx="16.8" cy="7.2" r="7" fill="#000" stroke="none" /></mask><circle class="theme-disc" cx="12" cy="12" r="7.4" mask="url(#theme-mask-top)" /><path class="theme-rays" d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6" /></svg>
+        </button>
+        <button class="round menu-open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Открыть меню">
+          <svg><use href="#i-menu" /></svg>
+        </button>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <main>
+      <section class="sec hero" id="opening" data-name="Обзор" data-group="overview" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Вся клиника <span>как на ладони</span></h1>
+          <p class="lead">
+            Profigram объединяет регистратуру, кабинеты врачей, склад и кассу в одной системе. Руководитель видит
+            загрузку, выручку и остатки без звонков и ручных сверок.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#reception">Пройти путь пациента<span class="btn-ico"><svg><use href="#i-arrow-down" /></svg></span></a>
+            <a class="btn btn-glass" href="#discussion">Записаться на демо</a>
+          </div>
+          <p class="hint"><span class="hint-dot" aria-hidden="true"></span>Нажмите на кабинет на макете или листайте вниз</p>
+        </div>
+      </section>
+
+      <section class="sec chapter" id="reception" data-name="Регистратура" data-group="patient" aria-labelledby="t-reception">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Шаг 1 из 4</span><span class="when"><time>09:05</time> Регистратор</span></p>
+          <h2 id="t-reception">Свободное окно становится приёмом</h2>
+          <p class="lead">
+            В 10:40 у стоматолога освободилось полчаса. Алина стоит в листе ожидания и готова прийти утром. Запишите её
+            в одно касание.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Регистратор сразу видит, кому из листа ожидания подходит окно. Подтверждённая запись появится в расписании врача.</p>
+          <a class="deep" href="./shift.html#reception/patient">Карта пациента в интерактивной смене<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-reception">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-calendar" /></svg></span>
+            <div><h3 id="d-reception">Расписание стоматолога</h3><p>Сегодня, Айым Демо</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <ol class="slots">
+            <li><time>09:00</time><div><b>Марк Демо</b><small>Консультация</small></div><span class="chip">Записан</span></li>
+            <li><time>09:40</time><div><b>Амина Демо</b><small>Осмотр</small></div><span class="chip">Записана</span></li>
+            <li class="slot-open" id="slot-open">
+              <time>10:40</time>
+              <div><b id="slot-name">Свободное окно</b><small id="slot-meta">30 минут</small></div>
+              <span class="chip chip-accent" id="slot-chip">Свободно</span>
+            </li>
+            <li><time>11:20</time><div><b>Нурлан Демо</b><small>Контрольный осмотр</small></div><span class="chip">Записан</span></li>
+          </ol>
+          <div class="person-row" id="waitlist">
+            <span class="avatar" aria-hidden="true">АД</span>
+            <div><b>Алина Демо</b><small id="waitlist-meta">Лист ожидания, удобно 09:00–12:00</small></div>
+          </div>
+          <div class="demo-foot">
+            <button class="action" type="button" data-act="book">Записать Алину на 10:40</button>
+            <a class="next" href="#doctor" data-next hidden>Дальше: приём у стоматолога<svg aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="doctor" data-name="Стоматология" data-group="patient" aria-labelledby="t-doctor">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Шаг 2 из 4</span><span class="when"><time>10:40</time> Стоматолог</span></p>
+          <h2 id="t-doctor">Вся история пациента на приёме</h2>
+          <p class="lead">
+            Стоматолог открывает запись Алины. В плане лечения отмечено восстановление зуба 16. Выберите его на схеме и
+            завершите этап.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Когда врач отметит выполненную работу, в кассе появится счёт на 1 500 сом.</p>
+          <a class="deep" href="./shift.html#doctor/odontogram">Полная зубная формула<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-doctor">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-tooth" /></svg></span>
+            <div><h3 id="d-doctor">Карта пациента</h3><p id="doctor-visit">Алина Демо, в листе ожидания</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <div class="teeth" role="group" aria-label="Зубы верхней челюсти справа, с 18 по 11">
+            <button type="button" data-tooth="18" aria-pressed="false" aria-label="Зуб 18"><canvas width="88" height="88"></canvas><span>18</span></button>
+            <button type="button" data-tooth="17" aria-pressed="false" aria-label="Зуб 17"><canvas width="88" height="88"></canvas><span>17</span></button>
+            <button type="button" data-tooth="16" aria-pressed="true" aria-label="Зуб 16"><canvas width="88" height="88"></canvas><span>16</span></button>
+            <button type="button" data-tooth="15" aria-pressed="false" aria-label="Зуб 15"><canvas width="88" height="88"></canvas><span>15</span></button>
+            <button type="button" data-tooth="14" aria-pressed="false" aria-label="Зуб 14"><canvas width="88" height="88"></canvas><span>14</span></button>
+            <button type="button" data-tooth="13" aria-pressed="false" aria-label="Зуб 13"><canvas width="88" height="88"></canvas><span>13</span></button>
+            <button type="button" data-tooth="12" aria-pressed="false" aria-label="Зуб 12"><canvas width="88" height="88"></canvas><span>12</span></button>
+            <button type="button" data-tooth="11" aria-pressed="false" aria-label="Зуб 11"><canvas width="88" height="88"></canvas><span>11</span></button>
+          </div>
+          <div class="tooth-card">
+            <div><small id="tooth-label">Зуб 16, в плане лечения</small><b id="tooth-plan">Восстановление пломбой</b></div>
+            <span class="price" id="tooth-price">1 500 сом</span>
+          </div>
+          <div class="demo-foot">
+            <button class="action" type="button" data-act="treat">Завершить этап</button>
+            <a class="next" href="#procedures" data-next hidden>Дальше: процедурный кабинет<svg aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="procedures" data-name="Процедурный кабинет" data-group="patient" aria-labelledby="t-procedures">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Шаг 3 из 4</span><span class="when"><time>11:15</time> Ассистент</span></p>
+          <h2 id="t-procedures">Назначение доходит до исполнителя</h2>
+          <p class="lead">
+            Ассистент видит очередь на сегодня, услугу и имя пациента. После выполнения оставляет отметку в журнале
+            процедур.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>У каждой записи есть время и исполнитель. Смену можно передать коллеге вместе с историей выполненных назначений.</p>
+          <a class="deep" href="./shift.html#procedure/queue">Журнал процедур<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-procedures">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-pulse" /></svg></span>
+            <div><h3 id="d-procedures">Журнал процедур</h3><p>Процедурный кабинет, 1 этаж</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <ol class="slots">
+            <li class="slot-focus"><time>11:15</time><div><b>Алина Демо</b><small>Подготовка к процедуре</small></div><span class="chip chip-accent" id="procedure-state">В очереди</span></li>
+            <li><time>12:00</time><div><b>Марк Демо</b><small>Перевязка</small></div><span class="chip">В очереди</span></li>
+            <li><time>12:30</time><div><b>Амина Демо</b><small>Инъекция</small></div><span class="chip">В очереди</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>Исполнитель</dt><dd>Дана Смена, ассистент</dd></div>
+            <div><dt>Назначил</dt><dd>Айым Демо, стоматолог</dd></div>
+          </dl>
+          <div class="demo-foot">
+            <button class="action" type="button" data-act="perform">Отметить выполнение</button>
+            <a class="next" href="#finance" data-next hidden>Дальше: оплата в кассе<svg aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="finance" data-name="Касса" data-group="patient" aria-labelledby="t-finance">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Шаг 4 из 4</span><span class="when"><time>11:40</time> Кассир</span></p>
+          <h2 id="t-finance">Каждая оплата видна в итоге дня</h2>
+          <p class="lead">
+            Кассир видит услугу, которую отметил стоматолог. Примите оплату картой, и поступление сразу попадёт в отчёт
+            руководителя.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Касса показывает, сколько денег поступило и каким способом. Отчёт о прибыли учитывает затраты на материалы, оплату труда и аренду.</p>
+          <a class="deep" href="./shift.html#cash/pnl">Прибыль и расходы<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-finance">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-card" /></svg></span>
+            <div><h3 id="d-finance">Поступления за смену</h3><p>Касса, 1 этаж</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <p class="bignum"><b data-income>2 900</b><span>сом</span></p>
+          <div class="split" aria-hidden="true"><i id="cash-share"></i></div>
+          <dl class="legend">
+            <div><dt><i class="dot dot-cash"></i>Наличные</dt><dd>1 700 сом</dd></div>
+            <div><dt><i class="dot dot-card"></i>Банковская карта</dt><dd id="bank-sum">1 200 сом</dd></div>
+          </dl>
+          <div class="invoice">
+            <div><small>Счёт Алины</small><b id="invoice-service">Ожидает приёма</b></div>
+            <span class="chip" id="invoice-status">Услуга не выполнена</span>
+          </div>
+          <div class="demo-foot">
+            <button class="action" type="button" data-act="pay">Открыть готовый учебный счёт</button>
+            <a class="next" href="#stock" data-next hidden>Дальше: как клиника работает за кадром<svg aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="stock" data-name="Склад" data-group="manage" aria-labelledby="t-stock">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Управление, 1 из 3</span><span class="when"><time>12:30</time> Кладовщик</span></p>
+          <h2 id="t-stock">Расходники там, где их ждут</h2>
+          <p class="lead">
+            В процедурной осталось две упаковки перчаток при минимуме восемь. Кладовщик видит запас на основном складе и
+            пополняет кабинет.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Остаток на складе уменьшится, а в истории сохранится причина перемещения.</p>
+          <a class="deep" href="./shift.html#stock/movements">Движения материалов<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-stock">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-box" /></svg></span>
+            <div><h3 id="d-stock">Перчатки нитриловые</h3><p>Остатки по местам хранения</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <div class="stock-pair">
+            <div><small>Основной склад</small><b id="main-stock">39</b><span>упаковок</span></div>
+            <span class="stock-arrow" aria-hidden="true"><svg><use href="#i-arrow-right" /></svg></span>
+            <div><small>Процедурная</small><b id="room-stock">2</b><span>минимум 8</span></div>
+          </div>
+          <div class="level" aria-hidden="true"><i id="level-fill"></i><span class="level-min"></span></div>
+          <p class="level-caption"><span>Запас в кабинете</span><span id="level-state">Ниже минимума</span></p>
+          <div class="demo-foot">
+            <button class="action" type="button" data-act="transfer">Передать 7 упаковок</button>
+            <p class="log" id="stock-log" tabindex="-1" hidden><svg aria-hidden="true"><use href="#i-check" /></svg>Склад → процедурная, 7 уп. Основание: пополнение до минимума.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="team" data-name="Команда" data-group="manage" aria-labelledby="t-team">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Управление, 2 из 3</span><span class="when"><time>17:30</time> Руководитель</span></p>
+          <h2 id="t-team">От графика смен до начисления</h2>
+          <p class="lead">
+            Руководитель сверяет запланированные смены с табелем. В почасовом расчёте видно, сколько часов отработал
+            сотрудник и как получилась выплата.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Выберите сотрудника и проверьте, как фактическое время и ставка превращаются в сумму к начислению.</p>
+          <a class="deep" href="./shift.html#office/schedule">График команды<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-team">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-users" /></svg></span>
+            <div><h3 id="d-team">Начисления</h3><p>Две смены, почасовой расчёт</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <fieldset class="people">
+            <legend class="sr-only">Сотрудник</legend>
+            <label><input type="radio" name="worker" value="nurse" checked /><span class="avatar" aria-hidden="true">ДС</span><span><b>Дана Смена</b><small>Ассистент</small></span></label>
+            <label><input type="radio" name="worker" value="doctor" /><span class="avatar" aria-hidden="true">АД</span><span><b>Айым Демо</b><small>Стоматолог</small></span></label>
+            <label><input type="radio" name="worker" value="desk" /><span class="avatar" aria-hidden="true">ТС</span><span><b>Тимур Смена</b><small>Регистратор</small></span></label>
+          </fieldset>
+          <dl class="facts">
+            <div><dt>Фактическое время</dt><dd id="hours">15 ч</dd></div>
+            <div><dt>Часовая ставка</dt><dd id="rate">160 сом</dd></div>
+          </dl>
+          <p class="total"><span>Начислено</span><b id="salary">2 400 сом</b></p>
+        </article>
+      </section>
+
+      <section class="sec chapter" id="reports" data-name="Отчёты" data-group="manage" aria-labelledby="t-reports">
+        <div class="window" aria-hidden="true"></div>
+        <article class="pane story">
+          <p class="meta"><span class="step">Управление, 3 из 3</span><span class="when"><time>18:00</time> Руководитель</span></p>
+          <h2 id="t-reports">Что стоит за цифрами смены</h2>
+          <p class="lead">
+            В одном обзоре видно, на каком этапе визит, сколько поступило за смену и хватает ли расходников. Из каждой
+            строки можно перейти к нужному действию.
+          </p>
+          <p class="owner"><svg aria-hidden="true"><use href="#i-eye" /></svg>Сравните записи за час, если сотрудники отработали смены разной длины. Так проще понять, где пересмотреть график.</p>
+          <a class="deep" href="./shift.html#office/registrars">Отчёты клиники<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </article>
+        <article class="pane demo" aria-labelledby="d-reports">
+          <header class="demo-head">
+            <span class="demo-ico" aria-hidden="true"><svg><use href="#i-chart" /></svg></span>
+            <div><h3 id="d-reports">Итог смены</h3><p>Кабинет руководителя</p></div>
+            <span class="tag-sample">Учебные данные</span>
+          </header>
+          <p class="bignum bignum-sm"><b data-income>2 900</b><span>сом поступило</span></p>
+          <div class="switch" role="group" aria-label="Нагрузка регистратуры">
+            <button type="button" data-metric="total" aria-pressed="true">Записи за смену</button>
+            <button type="button" data-metric="hour" aria-pressed="false">За час</button>
+          </div>
+          <div class="bars">
+            <div><span>Тимур</span><i><b id="bar-a"></b></i><strong id="val-a">8</strong></div>
+            <div><span>Мээрим</span><i><b id="bar-b"></b></i><strong id="val-b">6</strong></div>
+          </div>
+          <ul class="signals" aria-label="Что требует внимания">
+            <li>
+              <a class="signal" id="report-visit-link" href="#reception">
+                <span><small>Визит Алины</small><b id="report-visit">В листе ожидания</b></span>
+                <span class="signal-act" id="report-visit-action">Записать</span>
+              </a>
+            </li>
+            <li>
+              <a class="signal" id="report-stock-link" href="#stock" data-attention="true">
+                <span><small>Перчатки в процедурной</small><b id="report-stock">2 уп. при минимуме 8</b></span>
+                <span class="signal-act" id="report-stock-action">Пополнить</span>
+              </a>
+            </li>
+          </ul>
+          <button class="replay" type="button" data-act="replay" hidden><svg aria-hidden="true"><use href="#i-replay" /></svg>Пройти визит заново</button>
+        </article>
+      </section>
+
+      <section class="sec finale" id="discussion" data-name="Демо" data-group="demo" aria-labelledby="t-final">
+        <div class="window" aria-hidden="true"></div>
+        <div class="final-copy">
+          <h2 id="t-final">Покажем Profigram в работе</h2>
+          <p class="lead">
+            На демо пройдём путь пациента от записи до оплаты и покажем, что увидят ваша команда и руководитель клиники.
+          </p>
+        </div>
+        <aside class="pane contact" aria-label="Контакты">
+          <a
+            class="btn btn-dark btn-wide"
+            href="mailto:office@adamtech.dev?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%BD%D0%B0%20%D0%B4%D0%B5%D0%BC%D0%BE%20Profigram%20CRM&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B4%D0%B5%D0%BC%D0%BE%20Profigram%20CRM.%0D%0A%0D%0A%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D0%B0%3A%20%0D%0A%D0%A3%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%0D%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8%3A%20"
+            >Записаться на демо<span class="btn-ico"><svg><use href="#i-arrow-ur" /></svg></span></a
+          >
+          <p class="contact-note">Откроется письмо с запросом на демо. Ответим и согласуем время.</p>
+          <ul class="contact-lines">
+            <li><a href="tel:+996506247365"><svg aria-hidden="true"><use href="#i-phone" /></svg>+996 506 24 73 65</a></li>
+            <li><a href="mailto:office@adamtech.dev"><svg aria-hidden="true"><use href="#i-mail" /></svg>office@adamtech.dev</a></li>
+          </ul>
+          <a class="deep" href="./shift.html#catalog">Все 22 учебных сценария<svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        </aside>
+      </section>
+    </main>
+
+    <nav class="dock" aria-label="Главы презентации">
+      <button class="round dock-prev" type="button" aria-label="Предыдущая глава"><svg><use href="#i-chevron-l" /></svg></button>
+      <ol class="dock-steps">
+        <li><a href="#opening"><span>Обзор</span></a></li>
+        <li><a href="#reception"><span>Регистратура</span></a></li>
+        <li><a href="#doctor"><span>Стоматология</span></a></li>
+        <li><a href="#procedures"><span>Процедурный кабинет</span></a></li>
+        <li><a href="#finance"><span>Касса</span></a></li>
+        <li><a href="#stock"><span>Склад</span></a></li>
+        <li><a href="#team"><span>Команда</span></a></li>
+        <li><a href="#reports"><span>Отчёты</span></a></li>
+        <li><a href="#discussion"><span>Демо</span></a></li>
+      </ol>
+      <p class="dock-label" aria-hidden="true"><b id="dock-name">Обзор</b><span id="dock-count">1 из 9</span></p>
+      <button class="round dock-next" type="button" aria-label="Следующая глава"><svg><use href="#i-chevron-r" /></svg></button>
+    </nav>
+
+    <button class="round motion-toggle" type="button" aria-pressed="false" hidden>
+      <svg><use href="#i-pause" /></svg><span class="sr-only">Остановить движение на макете</span>
+    </button>
+
+    <dialog class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">Презентация</h2>
+        <div class="menu-tools">
+          <button class="round theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Тёмная тема">
+            <svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-mask-menu"><rect width="24" height="24" fill="#fff" stroke="none" /><circle class="theme-cut" cx="16.8" cy="7.2" r="7" fill="#000" stroke="none" /></mask><circle class="theme-disc" cx="12" cy="12" r="7.4" mask="url(#theme-mask-menu)" /><path class="theme-rays" d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6" /></svg>
+          </button>
+          <button class="round menu-close" type="button" aria-label="Закрыть меню"><svg><use href="#i-close" /></svg></button>
+        </div>
+      </div>
+      <nav aria-label="Все главы">
+        <a href="#opening"><span>Обзор</span></a>
+        <p class="menu-group">Путь пациента</p>
+        <a href="#reception"><span>Регистратура</span><time>09:05</time></a>
+        <a href="#doctor"><span>Стоматология</span><time>10:40</time></a>
+        <a href="#procedures"><span>Процедурный кабинет</span><time>11:15</time></a>
+        <a href="#finance"><span>Касса</span><time>11:40</time></a>
+        <p class="menu-group">Управление</p>
+        <a href="#stock"><span>Склад</span><time>12:30</time></a>
+        <a href="#team"><span>Команда</span><time>17:30</time></a>
+        <a href="#reports"><span>Отчёты</span><time>18:00</time></a>
+        <p class="menu-group">Дальше</p>
+        <a href="#discussion"><span>Записаться на демо</span></a>
+        <a href="./shift.html"><span>Интерактивная смена: 22 сценария</span><svg aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+      </nav>
+      <p class="menu-contacts"><a href="tel:+996506247365">+996 506 24 73 65</a><a href="mailto:office@adamtech.dev">office@adamtech.dev</a></p>
+    </dialog>
+
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    <noscript><p class="noscript">Макет клиники и интерактивные примеры работают с включённым JavaScript. Запросить показ можно по адресу office@adamtech.dev.</p></noscript>
+  </body>
+</html>

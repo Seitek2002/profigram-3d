@@ -1,0 +1,1 @@
+import{m as n}from"./chunk-O7AAARBB.js";n();function s(r,t=""){let o=Math.abs(r).toLocaleString("ru-RU",{maximumFractionDigits:1});return`${r>0?"+":r<0?"\u2212":""}${o}${t}`}var c=(r,t)=>t>0?Math.round(r/t*100):0;export{s as a,c as b};

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Profigram CRM · Рабочий день клиники
+  </title>
+  <script>
+    const section = location.pathname.endsWith('/plan.html') ? '#plan' : '#catalog';
+    location.replace('./shift.html' + (location.hash || section));
+  </script>
+  <a href="./shift.html">Открыть рабочий день клиники</a>
+</html>

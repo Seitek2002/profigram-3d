@@ -1,0 +1,1 @@
+import{m as a}from"./chunk-O7AAARBB.js";a();function t(n){return n!=null?{organizationId:n}:{}}function i(n){let r=new URLSearchParams;return n.organizationId!=null&&r.set("organizationId",String(n.organizationId)),n.branchId!=null&&r.set("branchId",String(n.branchId)),r}export{t as a,i as b};

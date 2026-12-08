@@ -1,0 +1,1 @@
+import{m as t}from"./chunk-O7AAARBB.js";t();function l(n,e){return{id:n.id,organizationId:e,branch:null,family:null,fullName:n.fullName,phone:n.phone,secondaryPhone:null,birthDate:null,gender:"unknown",address:null,notes:null,source:null,photoUrl:n.photoUrl,inn:"",isBlacklisted:!1,blacklistReason:"",isActive:!0,createdAt:"",updatedAt:""}}export{l as a};

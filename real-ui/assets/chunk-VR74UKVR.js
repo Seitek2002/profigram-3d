@@ -1,0 +1,1 @@
+import{m as n}from"./chunk-O7AAARBB.js";n();var t=e=>[e?.organizationId??"session",e?.branchId??"all"],a={all:["django","estate-dashboard"],summary:(e,r)=>[...a.all,...t(e),"summary",r??"own"],alerts:e=>[...a.all,...t(e),"alerts"]};export{a};

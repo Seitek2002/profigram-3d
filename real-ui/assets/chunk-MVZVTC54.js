@@ -1,0 +1,1 @@
+import{l as c}from"./chunk-MDWC6CNM.js";import{a as p}from"./chunk-X3DG4SBE.js";import{e as i,m as t}from"./chunk-O7AAARBB.js";t();var o=i(p(),1);function P(r){let[n,a]=c(),u=Number(n.get(r))||null,l=o.default.useCallback(s=>a(m=>{let e=new URLSearchParams(m);return s?e.set(r,String(s)):e.delete(r),e},{replace:!0}),[r,a]);return[u,l]}var h=()=>P("lead");export{P as a,h as b};

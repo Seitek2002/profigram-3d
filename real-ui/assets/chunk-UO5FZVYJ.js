@@ -1,0 +1,1 @@
+import{d as i}from"./chunk-KI573FX3.js";import{m as r}from"./chunk-O7AAARBB.js";r();function u(t){let n=typeof t=="number"?t:Number(t??0),o=(Number.isFinite(n)?n:0).toLocaleString("ru-RU",{maximumFractionDigits:2});return i("appointments:details.amountWithCurrency",{amount:o})}export{u as a};

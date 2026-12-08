@@ -1,0 +1,1 @@
+import{m as t}from"./chunk-O7AAARBB.js";t();function l(n,c){let o=URL.createObjectURL(n),e=document.createElement("a");e.href=o,e.download=c,document.body.appendChild(e),e.click(),e.remove(),setTimeout(()=>URL.revokeObjectURL(o),1e3)}export{l as a};
